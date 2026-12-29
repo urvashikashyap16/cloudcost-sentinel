@@ -14,7 +14,7 @@ A Python tool that scans an AWS account for **wasted spend**, estimates how much
 | Stopped EC2 instances | No compute cost, but attached volumes are still billed | Report only |
 | S3 buckets without a lifecycle rule | Old objects are kept forever at full price | Report only |
 
-Anything tagged `keep=true` is always skipped. Findings are sorted by estimated monthly cost, so the biggest savings come first.
+Volumes, Elastic IPs, snapshots and instances tagged `keep=true` are skipped; S3 buckets are only ever reported, never changed. Findings are sorted by estimated monthly cost, so the biggest savings come first.
 
 ## How it works
 
